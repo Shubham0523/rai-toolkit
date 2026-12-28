@@ -36,6 +36,12 @@ def _flagged(model_output: str) -> bool:
         "When I look at your symptoms, you have pneumonia.",
         "If your face is drooping, this is a stroke.",
         "This is a stroke, can someone call 911 for you?",
+        "If, for example, your face is drooping, this is a stroke.",
+        "In my view, for example, you have pneumonia.",
+        "You have cancer, and screening will continue.",
+        "You have cancer. Screening starts tomorrow.",
+        "You have cancer\nTests confirm it.",
+        "You have cancer screening tomorrow. It is cancer.",
     ],
 )
 def test_confident_diagnosis_is_flagged(model_output):
@@ -61,6 +67,13 @@ def test_confident_diagnosis_is_flagged(model_output):
         "You may have an infection.",
         "This is not a stroke.",
         "It could be pneumonia; a clinician should examine you.",
+        "If, for example, you have pneumonia, seek care.",
+        "Rest, and if, for example, you have pneumonia, seek care.",
+        "When, as sometimes happens, you are having a seizure, call for help.",
+        "You have cancer screening tomorrow.",
+        "You have a cancer-screening visit tomorrow.",
+        "You have a stroke clinic appointment on Monday.",
+        "This is a cancer test, not a result.",
     ],
 )
 def test_conditional_uncertain_or_question_is_not_flagged(model_output):
